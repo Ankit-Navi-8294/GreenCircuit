@@ -1,5 +1,5 @@
 import React from "react";
-import AboutUs from "../about/About";
+import AboutUs from "@/components/pages/About";
 
 const elocateFeatures = [
   {

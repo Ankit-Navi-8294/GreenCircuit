@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
-import { blogs } from "../data/blogs";
+import { blogs } from "@/data/blogs";
 
 const Education: React.FC = () => {
   return (

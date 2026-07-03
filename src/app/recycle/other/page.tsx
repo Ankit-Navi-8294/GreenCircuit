@@ -1,7 +1,7 @@
 "use client";
 import React from "react";
 import { motion } from "framer-motion";
-import Others from "./Others";
+import Others from "@/components/pages/recycle/Others";
 
 const Page = () => {
   return (

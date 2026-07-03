@@ -1,7 +1,7 @@
 "use client";
 import React from "react";
 import { motion } from "framer-motion";
-import FacilityMap from "./Efacility";
+import FacilityMap from "@/components/pages/Efacility";
 
 const Page = () => {
   return (

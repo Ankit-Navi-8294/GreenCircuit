@@ -1,11 +1,11 @@
-import { facility } from "@/app/data/facility";
+import { facility } from "@/data/facility";
 import {
   getEmail,
   getPhoneNumber,
   getUserID,
   getfullname,
   isAuthenticated,
-} from "@/app/sign-in/auth";
+} from "@/utils/auth";
 import React, { useState, useEffect } from "react";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";

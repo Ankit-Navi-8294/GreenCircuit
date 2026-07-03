@@ -2,7 +2,7 @@ import React, { useState, ChangeEvent, FormEvent } from "react";
 import Link from "next/link";
 import axios from "axios";
 import { ToastContainer, toast } from "react-toastify";
-import { setEmail, setPhoneNumber, setToken, setUser, setUserID, setUserName, setfullname } from "./auth";
+import { setEmail, setPhoneNumber, setToken, setUser, setUserID, setUserName, setfullname } from "@/utils/auth";
 
 const Signin: React.FC = () => {
   const [formData, setFormData] = useState({

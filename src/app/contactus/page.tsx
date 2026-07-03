@@ -1,9 +1,7 @@
 "use client";
 import React from "react";
-import Navbar from "../Header/Navbar";
 import { motion } from "framer-motion";
-import Footer from "../Footer/Footer";
-import ContactUs from "./ContactUs";
+import ContactUs from "@/components/pages/ContactUs";
 
 const Page = () => {
   return (

@@ -1,7 +1,7 @@
 "use client";
 import React from "react";
 import { motion } from "framer-motion";
-import NotFound from "./Components/NotFound";
+import NotFound from "@/components/common/NotFound";
 
 const NotFoundPage = () => {
   return (

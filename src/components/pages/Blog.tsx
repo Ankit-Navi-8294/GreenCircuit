@@ -3,7 +3,7 @@ import { useParams } from 'next/navigation';
 import Image from 'next/image';
 import React from 'react';
 import Link from 'next/link';
-import { blogs, randomBlogs } from '@/app/data/blogs';
+import { blogs, randomBlogs } from '@/data/blogs';
 
 const BlogDetail: React.FC = () => {
   const { id } = useParams() || {};

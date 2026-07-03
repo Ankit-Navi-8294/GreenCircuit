@@ -1,18 +1,18 @@
-import { facility } from "@/app/data/facility";
+import { facility } from "@/data/facility";
 import {
   getEmail,
   getPhoneNumber,
   getUserID,
   getfullname,
   isAuthenticated,
-} from "@/app/sign-in/auth";
+} from "@/utils/auth";
 import React, { useState, useEffect } from "react";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
 interface Brand {
-  category: string;
-  items: string[];
+  brand: string;
+  models: string[];
 }
 
 interface Facility {
@@ -38,7 +38,7 @@ interface BookingData {
   phone: number;
 }
 
-const Accessories: React.FC = () => {
+const Laptop: React.FC = () => {
   const [selectedBrand, setSelectedBrand] = useState("");
   const [selectedModel, setSelectedModel] = useState("");
   const [selectedFacility, setSelectedFacility] = useState("");
@@ -70,48 +70,86 @@ const Accessories: React.FC = () => {
     setSelectedFacility("");
   
     if (brand) {
-      const selectedBrand = brands.find((b) => b.category === brand);
+      const selectedBrand = brands.find((b) => b.brand === brand);
       if (selectedBrand) {
-        setModels(selectedBrand.items);
+        setModels(selectedBrand.models);
       }
     }
   };
 
   useEffect(() => {
     const fetchBrandsAndModels = () => {
-      const accessoriesData = [
+      const laptopBrandsData = [
         {
-          category: "Headphones",
-          items: ["Sony WH-1000XM4", "Bose QuietComfort 35 II", "AirPods Pro", "Sennheiser HD 660 S", "JBL Free X"],
+          brand: "Dell",
+          models: [
+            "Dell XPS 13",
+            "Dell Inspiron 14",
+            "Dell G3",
+            "Dell Latitude",
+            "Dell Alienware M15",
+          ],
         },
         {
-          category: "Chargers",
-          items: ["Anker PowerPort", "Belkin Boost Charge", "Apple 20W USB-C Power Adapter", "Samsung Super Fast Charger", "RAVPower 60W 6-Port USB Charger"],
+          brand: "HP",
+          models: [
+            "HP Spectre x360",
+            "HP Pavilion",
+            "HP Omen",
+            "HP Elite Dragonfly",
+            "HP Envy",
+          ],
         },
         {
-          category: "Laptop Bags",
-          items: ["SwissGear Travel Gear 1900 Scansmart TSA Laptop Backpack", "AmazonBasics Laptop Backpack", "Targus Drifter II Backpack", "KROSER Laptop Backpack", "Matein Travel Laptop Backpack"],
+          brand: "Lenovo",
+          models: [
+            "Lenovo ThinkPad X1 Carbon",
+            "Lenovo Legion Y540",
+            "Lenovo IdeaPad",
+            "Lenovo Yoga",
+            "Lenovo ThinkBook",
+          ],
         },
         {
-          category: "External Hard Drives",
-          items: ["WD Black 5TB P10 Game Drive", "Seagate Backup Plus Slim 2TB", "Samsung T5 Portable SSD", "LaCie Rugged Mini 4TB", "Toshiba Canvio Basics 1TB"],
+          brand: "Asus",
+          models: [
+            "Asus ROG Zephyrus G14",
+            "Asus VivoBook",
+            "Asus TUF Gaming",
+            "Asus ZenBook",
+            "Asus ROG Strix",
+          ],
         },
         {
-          category: "Smartwatches",
-          items: ["Apple Watch Series 7", "Samsung Galaxy Watch 4", "Fitbit Charge 5", "Garmin Venu 2", "Amazfit GTR 3"],
+          brand: "Acer",
+          models: [
+            "Acer Predator Helios 300",
+            "Acer Aspire",
+            "Acer Swift",
+            "Acer Nitro",
+            "Acer Chromebook",
+          ],
         },
         {
-          category: "Mouse and Keyboards",
-          items: ["Logitech MX Master 3", "Razer DeathAdder Elite", "Apple Magic Keyboard", "Corsair K95 RGB Platinum XT", "HP Wireless Elite Keyboard"],
+          brand: "Apple",
+          models: ["MacBook Air", "MacBook Pro"],
         },
         {
-          category: "Power Banks",
-          items: ["Anker PowerCore 26800mAh", "RAVPower Portable Charger 20000mAh", "Xiaomi Mi Power Bank 3", "AUKEY Portable Charger 10000mAh", "Samsung Wireless Charger Portable Battery 10,000mAh"],
+          brand: "MSI",
+          models: ["MSI GS65 Stealth", "MSI Prestige", "MSI Modern", "MSI Alpha"],
+        },
+        {
+          brand: "Sony",
+          models: ["Sony VAIO S", "Sony VAIO E"],
+        },
+        {
+          brand: "LG",
+          models: ["LG Gram"],
         },
       ];
       
 
-      setBrands(accessoriesData);
+      setBrands(laptopBrandsData);
       setModels(models);
     };
     fetchBrandsAndModels();
@@ -219,7 +257,7 @@ if (isLoading) {
       <ToastContainer />
 
       <h1 className="text-4xl font-bold mb-6 p-6 text-center">
-        Accessories Recycling
+        Laptop Recycling
       </h1>
       <form
         className="grid grid-cols-1 md:grid-cols-2 mx-8 md:mx-0 gap-4 justify-center"
@@ -233,7 +271,7 @@ if (isLoading) {
             htmlFor="brand"
             className="block text-2xl font-medium text-gray-600"
           >
-            Select Category:
+            Select Brand:
           </label>
           <select
             id="brand"
@@ -241,10 +279,10 @@ if (isLoading) {
             onChange={handleBrandChange}
             className="w-full p-2 sign-field rounded-md placeholder:font-light placeholder:text-gray-500"
           >
-            <option value="">Select Category</option>
+            <option value="">Select Brand</option>
             {brands.map((brand) => (
-              <option key={brand.category} value={brand.category}>
-                {brand.category}
+              <option key={brand.brand} value={brand.brand}>
+                {brand.brand}
               </option>
             ))}
           </select>
@@ -255,7 +293,7 @@ if (isLoading) {
             htmlFor="model"
             className="block text-2xl font-medium text-gray-600"
           >
-            Select Items:
+            Select Model:
           </label>
           <select
             id="model"
@@ -263,7 +301,7 @@ if (isLoading) {
             onChange={(e) => setSelectedModel(e.target.value)}
             className="w-full p-2 sign-field rounded-md placeholder:font-light placeholder:text-gray-500"
           >
-            <option value="">Select Items</option>
+            <option value="">Select Model</option>
             {models.map((model) => (
               <option key={model} value={model}>
                 {model}
@@ -316,7 +354,6 @@ if (isLoading) {
             type="time"
             id="pickupTime"
             value={pickupTime}
-
             onChange={(e) => setPickupTime(e.target.value)}
             className="w-full p-2 sign-field rounded-md placeholder:font-light placeholder:text-gray-500"
           />
@@ -388,4 +425,4 @@ if (isLoading) {
   );
 };
 
-export default Accessories;
+export default Laptop;

@@ -1,7 +1,7 @@
 "use client";
 import React from "react";
 import { motion } from "framer-motion";
-import Rules from "./Rules";
+import Rules from "@/components/pages/Rules";
 
 const Page = () => {
   return (

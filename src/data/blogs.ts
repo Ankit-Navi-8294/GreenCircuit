@@ -1,4 +1,4 @@
-import blogImg from "../../assets/recycling.png";
+import blogImg from "@/assets/recycling.png";
 type BlogCard = {
     id: any;
     title: string;

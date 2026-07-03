@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
-import feature from "../../assets/features/banner.svg";
+import feature from "@/assets/features/banner.svg";
 
 const About = () => {
   return (

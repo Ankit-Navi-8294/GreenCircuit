@@ -1,4 +1,4 @@
-import { calculateDistance } from "../utils/calculateLocation";
+import { calculateDistance } from "@/utils/calculateLocation";
 
 interface Facility {
   distance: number;

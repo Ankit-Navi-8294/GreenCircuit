@@ -1,7 +1,7 @@
 "use client";
 import React from "react";
 import { motion } from "framer-motion";
-import Signin from "./SignIn";
+import Signin from "@/components/pages/SignIn";
 
 const Page = () => {
   return (

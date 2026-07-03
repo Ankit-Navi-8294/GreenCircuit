@@ -1,7 +1,7 @@
 "use client";
 import React from "react";
 import { motion } from "framer-motion";
-import Profile from "./Profile";
+import Profile from "@/components/pages/Profile";
 
 const Page = () => {
   return (

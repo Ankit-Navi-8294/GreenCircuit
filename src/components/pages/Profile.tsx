@@ -1,5 +1,5 @@
 import React from 'react';
-import { getEmail, getPhoneNumber, getUserName, getfullname } from '../sign-in/auth';
+import { getEmail, getPhoneNumber, getUserName, getfullname } from '@/utils/auth';
 import Image from 'next/image';
 
 const Profile = () => {

@@ -1,7 +1,7 @@
 "use client";
 import React from "react";
 import { motion } from "framer-motion";
-import Education from "./Education";
+import Education from "@/components/pages/Education";
 
 const Page = () => {
   return (

@@ -1,7 +1,7 @@
 "use client";
 import React from "react";
 import { motion } from "framer-motion";
-import Blog from "./Blog";
+import Blog from "@/components/pages/Blog";
 
 const Page = () => {
   return (

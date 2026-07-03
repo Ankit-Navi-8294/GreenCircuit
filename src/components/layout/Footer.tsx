@@ -9,7 +9,7 @@ import { logoLinkedin } from "ionicons/icons";
 import { logoTwitter } from "ionicons/icons";
 import { logoInstagram } from "ionicons/icons";
 import { logoWhatsapp } from "ionicons/icons";
-import logo from "../../assets/ELocate-s.png";
+import logo from "@/assets/ELocate-s.png";
 import Link from "next/link";
 import Image from "next/image";
 import emailjs from "@emailjs/browser";

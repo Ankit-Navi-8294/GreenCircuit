@@ -1,7 +1,7 @@
 "use client";
 import React from "react";
 import { motion } from "framer-motion";
-import Smartphone from "./Smartphone";
+import Smartphone from "@/components/pages/recycle/Smartphone";
 
 const Page = () => {
   return (

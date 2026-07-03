@@ -3,7 +3,7 @@ import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import hero from "../../assets/hero-banner.png";
+import hero from "@/assets/hero-banner.png";
 import { IonIcon } from "@ionic/react";
 import { play } from "ionicons/icons";
 

@@ -1,11 +1,11 @@
-import { facility } from "@/app/data/facility";
+import { facility } from "@/data/facility";
 import {
   getEmail,
   getPhoneNumber,
   getUserID,
   getfullname,
   isAuthenticated,
-} from "@/app/sign-in/auth";
+} from "@/utils/auth";
 import React, { useState, useEffect } from "react";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -38,7 +38,7 @@ interface BookingData {
   phone: number;
 }
 
-const Television: React.FC = () => {
+const Refrigerator: React.FC = () => {
   const [selectedBrand, setSelectedBrand] = useState("");
   const [selectedModel, setSelectedModel] = useState("");
   const [selectedFacility, setSelectedFacility] = useState("");
@@ -79,42 +79,43 @@ const Television: React.FC = () => {
 
   useEffect(() => {
     const fetchBrandsAndModels = () => {
-      const televisionData = [
+      const refrigeratorData = [
         {
           brand: "Samsung",
-          models: ["Samsung QN90A Neo QLED 4K TV", "Samsung TU8000 Crystal UHD 4K TV", "Samsung Frame QLED 4K TV", "Samsung Q70T QLED 4K TV", "Samsung TU8500 Crystal UHD 4K TV"],
+          models: ["Samsung RT28M3022S8 Double Door Refrigerator", "Samsung RT42M553ES8 Top Freezer Refrigerator", "Samsung RS74T5F01B4 Side-by-Side Refrigerator", "Samsung RT65K7058BS Frost-Free Double Door Refrigerator", "Samsung RR20T182XR8/NL Single Door Refrigerator"],
         },
         {
           brand: "LG",
-          models: ["LG C1 OLED 4K TV", "LG NanoCell 85 Series 4K TV", "LG GX OLED 4K TV", "LG UN7300 4K UHD TV", "LG B9 OLED 4K TV"],
+          models: ["LG GL-I292RPZL Double Door Refrigerator", "LG GL-T292RPZY Double Door Frost-Free Refrigerator", "LG GC-B247SLUV Side-by-Side Refrigerator", "LG GL-B201AHPY Single Door Refrigerator", "LG GL-D201ASOX Single Door Refrigerator"],
         },
         {
-          brand: "Sony",
-          models: ["Sony A80J OLED 4K TV", "Sony X90J Bravia XR 4K TV", "Sony X800H 4K UHD TV", "Sony A9G Master Series OLED 4K TV", "Sony X950H 4K UHD TV"],
+          brand: "Whirlpool",
+          models: ["Whirlpool IF INV CNV 278 ELT Double Door Refrigerator", "Whirlpool NEO IF 278 ELT Double Door Refrigerator", "Whirlpool FP 263D Protton Roy Triple Door Refrigerator", "Whirlpool WDE 205 CLS 3S Single Door Refrigerator", "Whirlpool WDE 205 ROY 3S Single Door Refrigerator"],
         },
         {
-          brand: "TCL",
-          models: ["TCL 6-Series 4K QLED TV", "TCL 5-Series 4K QLED TV", "TCL 4-Series 4K UHD TV", "TCL 8-Series QLED 4K TV", "TCL 3-Series HD LED Roku Smart TV"],
+          brand: "Haier",
+          models: ["Haier HRF 618SS Side-by-Side Refrigerator", "Haier HRB-2764PBG-E Double Door Refrigerator", "Haier HED-20FDS Single Door Refrigerator", "Haier HRD-2204BS-R 5 Star Single Door Refrigerator", "Haier HRF-619KS Side-by-Side Refrigerator"],
         },
         {
-          brand: "Vizio",
-          models: ["Vizio P-Series Quantum X 4K TV", "Vizio M-Series Quantum 4K TV", "Vizio OLED 4K TV", "Vizio V-Series 4K UHD TV", "Vizio D-Series HD LED TV"],
-        },
-        {
-          brand: "Sony",
-          models: ["Sony A80J OLED 4K TV", "Sony X90J Bravia XR 4K TV", "Sony X800H 4K UHD TV", "Sony A9G Master Series OLED 4K TV", "Sony X950H 4K UHD TV"],
-        },
-        {
-          brand: "Hisense",
-          models: ["Hisense U8G Quantum Series 4K ULED TV", "Hisense H9G Quantum Series 4K ULED TV", "Hisense H8G Quantum Series 4K ULED TV", "Hisense H65G Series 4K UHD TV", "Hisense H4G Series HD LED Roku TV"],
+          brand: "Godrej",
+          models: ["Godrej RT EON 311 PD 3.4 Double Door Refrigerator", "Godrej RD EDGEPRO 225 C 33 TAFQ Single Door Refrigerator", "Godrej RF GF 2362PTH 236 L Double Door Refrigerator", "Godrej RT EON 241 P 3.4 Double Door Refrigerator", "Godrej RD EDGESX 185 CT 2.2 Single Door Refrigerator"],
         },
         {
           brand: "Panasonic",
-          models: ["Panasonic JX800 4K UHD TV", "Panasonic HX800 4K UHD TV", "Panasonic HZ2000 OLED 4K TV", "Panasonic GX800 4K UHD TV", "Panasonic FX800 4K UHD TV"],
+          models: ["Panasonic NR-BG311VSS3 Double Door Refrigerator", "Panasonic NR-BR347VSX1 Double Door Refrigerator", "Panasonic NR-A195STWRT Single Door Refrigerator", "Panasonic NR-BS60MSX1 Side-by-Side Refrigerator", "Panasonic NR-A195RSTL Single Door Refrigerator"],
+        },
+        {
+          brand: "Bosch",
+          models: ["Bosch KDN43VS30I Double Door Refrigerator", "Bosch KDN56XI30I Side-by-Side Refrigerator", "Bosch KDN30VS30I Double Door Refrigerator", "Bosch KAN56V40AU Side-by-Side Refrigerator", "Bosch KDN46XI30I Double Door Refrigerator"],
+        },
+        {
+          brand: "SAMSUNG",
+          models: ["SAMSUNG RS73R5561M9 689 L Frost Free Side-by-Side Refrigerator", "SAMSUNG RT28T3483S8 253 L 3 Star Double Door Refrigerator", "SAMSUNG RR21T2G2X9U 198 L 5 Star Single Door Refrigerator", "SAMSUNG RT30T3743S9 275 L 3 Star Double Door Refrigerator", "SAMSUNG RR22T272YS8 212 L 3 Star Single Door Refrigerator"],
         },
       ];
             
-      setBrands(televisionData);
+
+      setBrands(refrigeratorData);
       setModels(models);
     };
     fetchBrandsAndModels();
@@ -222,7 +223,7 @@ if (isLoading) {
       <ToastContainer />
 
       <h1 className="text-4xl font-bold mb-6 p-6 text-center">
-        Television Recycling
+        Refrigerator Recycling
       </h1>
       <form
         className="grid grid-cols-1 md:grid-cols-2 mx-8 md:mx-0 gap-4 justify-center"
@@ -390,4 +391,4 @@ if (isLoading) {
   );
 };
 
-export default Television;
+export default Refrigerator;

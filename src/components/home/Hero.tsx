@@ -57,11 +57,11 @@ const HeroSection: React.FC = () => {
           ELocate: Transforming E-Waste Management. Find E-waste facilities effortlessly with our platform. Your key to responsible recycling and sustainability.
           </p>
 
-          <div className="flex flex-row md:flex-row items-center justify-center md:justify-start sm:space-y-0 md:space-x-4 mb-10">
-            <Link href="/recycle" className="btn btn-primary mr-4">
+          <div className="flex flex-col sm:flex-row items-center justify-center md:justify-start gap-4 mb-10">
+            <Link href="/recycle" className="btn btn-primary">
               Start Recycling
             </Link>
-            <Link href="/e-facilities" className="btn btn-primary mr-4">
+            <Link href="/e-facilities" className="btn btn-primary">
               Locate Facility
             </Link>
 
@@ -80,13 +80,13 @@ const HeroSection: React.FC = () => {
           </div>
         </div>
 
-        <div className="hero-banner has-before img-holder mx-auto mb-16">
+        <div className="relative mx-auto mb-16 max-w-xs md:max-w-md w-full">
           <Image
             src={hero}
             alt="hero banner"
             width={650}
             height={650}
-            className="object-cover"
+            className="w-full h-auto object-contain rounded-full shadow-2xl"
           />
         </div>
       </div>

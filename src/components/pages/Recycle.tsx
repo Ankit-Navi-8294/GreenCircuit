@@ -74,7 +74,7 @@ const Recycle: React.FC = () => {
       <h2 className="text-4xl text-emerald-700 text-center md:text-left font-bold mb-4">
         Recycle Center
       </h2>
-      <div className="grid grid-cols-1 md:grid-cols-3">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-10">
         {recycleItems.map((item, index) => (
           <RecycleCard key={index} {...item} />
         ))}
@@ -91,15 +91,17 @@ const RecycleCard: React.FC<RecycleCardProps> = ({
   icon,
 }) => {
   return (
-    <div className="p-4 m-4 bg-white shadow-lg rounded-md">
-      <div className="flex justify-center items-center mb-2">{icon}</div>
-      <h3 className="text-xl font-semibold mb-2">{itemName}</h3>
-      <p className="text-gray-600">{description}</p>
-      <p className="text-gray-600">{recyclingProcess}</p>
-      <p className="text-gray-600">{specialInstructions}</p>
+    <div className="bg-white p-8 rounded-xl shadow-sm border border-gray-100 hover:shadow-lg transition-all duration-300 flex flex-col items-center text-center group">
+      <div className="flex justify-center items-center mb-4 text-emerald-600 bg-emerald-50 p-4 rounded-full group-hover:bg-emerald-600 group-hover:text-white transition-colors duration-300">
+        {icon}
+      </div>
+      <h3 className="text-xl font-bold mb-3 text-gray-800">{itemName}</h3>
+      <p className="text-gray-600 mb-3 text-sm flex-grow">{description}</p>
+      <p className="text-gray-500 text-xs italic mb-2">{recyclingProcess}</p>
+      <p className="text-gray-500 text-xs font-semibold mb-6">{specialInstructions}</p>
       <Link
         href={`/recycle/${itemName.toLowerCase()}`}
-        className="btn-md btn-primary mt-2"
+        className="btn btn-primary mt-auto w-full text-center"
       >
         Recycle Now
       </Link>

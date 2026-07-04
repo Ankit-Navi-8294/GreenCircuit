@@ -97,25 +97,17 @@ const user = getUser();
           />
         </Link>
 
-        <nav className={`navbar ${isNavbarActive ? "active" : ""}`} data-navbar>
-          <div className="wrapper">
-            <Link href="/" className="logo">
+        <nav className={`fixed inset-y-0 right-0 z-40 bg-emerald-950 text-white w-72 transform transition-transform duration-300 ease-in-out md:static md:w-auto md:bg-transparent md:text-emerald-950 md:transform-none md:flex md:items-center ${isNavbarActive ? "translate-x-0" : "translate-x-full md:translate-x-0"}`}>
+          <div className="flex items-center justify-between p-6 md:hidden">
+            <Link href="/" className="font-bold text-xl">
               GreenCircuit
             </Link>
-            <button
-              className="nav-close-btn"
-              aria-label="close menu"
-              data-nav-toggler
-              onClick={toggleNavbar}
-            >
-              <IonIcon
-                icon={closeOutline}
-                className={`close-icon ${isNavbarActive ? "" : "hidden"}`}
-              ></IonIcon>
+            <button onClick={toggleNavbar} className="text-3xl text-white">
+              <IonIcon icon={closeOutline}></IonIcon>
             </button>
           </div>
 
-          <ul className="navbar-list">
+          <ul className="flex flex-col md:flex-row md:items-center md:gap-6 p-6 md:p-0 font-medium">
             <NavItem label="Home" />
             <NavItem label="About" />
             <NavItem label="E-Facilities" />
